@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:dieu_parle/database_helper.dart';
+
+class AddVersePage extends StatelessWidget {
+  final TextEditingController bookController = TextEditingController();
+  final TextEditingController chapterController = TextEditingController();
+  final TextEditingController verseController = TextEditingController();
+  final TextEditingController textController = TextEditingController();
+
+  AddVersePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Ajouter un verset'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: bookController,
+              decoration: InputDecoration(labelText: 'Livre'),
+            ),
+            TextField(
+              controller: chapterController,
+              decoration: InputDecoration(labelText: 'Chapitre'),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: verseController,
+              decoration: InputDecoration(labelText: 'Verset'),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: textController,
+              decoration: InputDecoration(labelText: 'Texte'),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () async {
+                final dbHelper = DatabaseHelper();
+                await dbHelper.insertVerse({
+                  'book': bookController.text,
+                  'chapter': int.parse(chapterController.text),
+                  'verse': int.parse(verseController.text),
+                  'text': textController.text,
+                });
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Verset ajouté avec succès !')),
+                );
+                Navigator.pop(context);
+              },
+              child: Text('Ajouter'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
